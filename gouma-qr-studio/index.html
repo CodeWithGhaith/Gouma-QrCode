@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gouma QR Studio — Custom QR Code Generator</title>
+  <meta name="description"
+    content="Create free, custom, high-resolution QR codes with logos, colors and shapes. Export PNG, SVG and PDF." />
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect width='10' height='10' rx='2' fill='%23C9A227'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <header class="nav">
+    <a class="brand" href="#home"><i class="fa-solid fa-qrcode"></i> Gouma <b>QR Studio</b></a>
+    <button id="burger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+    <nav id="menu">
+      <a href="#home">Home</a><a href="#generator">Generator</a><a href="#templates">Templates</a><a
+        href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <main>
+    <section class="page" id="home">
+      <div class="hero">
+        <p class="tag">By Gouma Design</p>
+        <h1>QR codes that look as good<br />as your brand.</h1>
+        <p>
+          Create free, fully customizable QR codes — colors, shapes, logos —
+          and export print-ready PNG, SVG and PDF. No sign-up.
+        </p>
+        <a class="btn" href="#generator">Start creating</a>
+        <a class="btn ghost" href="#templates">Browse templates</a>
+      </div>
+      <div class="grid3 wrap">
+        <div class="card">
+          <h3>11 content types</h3>
+          <p>
+            URL, text, email, phone, SMS, WhatsApp, Wi-Fi, location, vCard,
+            social and multi-link.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Full design control</h3>
+          <p>
+            Patterns, eye shapes, gradients, transparent backgrounds and your
+            own logo — with scannability checks.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Print-ready exports</h3>
+          <p>
+            True vector SVG, PNG up to 4096 px, and PDF at a physical size you
+            choose.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="generator" hidden>
+      <div class="wrap">
+        <div class="seg top">
+          <button class="on" id="tabStatic">Static QR (free)</button><button id="tabDyn">Dynamic QR (soon)</button>
+        </div>
+        <div id="dyn" class="card" hidden>
+          <h3>Dynamic QR codes — not available yet</h3>
+          <p>
+            Dynamic codes encode a short redirect link so the destination can
+            change after printing. That requires a server, so this MVP does
+            <b>not</b> offer them.
+          </p>
+          <ul>
+            <li>Editable destination URL</li>
+            <li>Scan statistics (time, device, country)</li>
+            <li>QR management dashboard</li>
+            <li>Expiration &amp; subscription plans</li>
+          </ul>
+          <p>
+            Architecture is documented in the README.
+            <button class="btn" disabled>
+              Create dynamic QR — needs backend
+            </button>
+          </p>
+        </div>
+        <div class="gen" id="genMain">
+          <aside class="panel">
+            <details open>
+              <summary>1 · Content</summary>
+              <div class="chips" id="types"></div>
+              <div id="fields"></div>
+            </details>
+            <details open>
+              <summary>2 · Colors</summary>
+              <div class="row">
+                <label>Color 1 <input type="color" data-k="c1" /></label><label class="gr">Color 2 <input type="color"
+                    data-k="c2" /></label>
+              </div>
+              <label class="chk"><input type="checkbox" data-k="grad" /> Gradient</label>
+              <label class="gr fld">Gradient angle
+                <input type="range" min="0" max="360" data-k="angle" /></label>
+              <div class="row">
+                <label>Background <input type="color" data-k="bg" /></label><label class="chk"><input type="checkbox"
+                    data-k="transparent" />
+                  Transparent</label>
+              </div>
+            </details>
+            <details>
+              <summary>3 · Pattern</summary>
+              <div class="opts" data-g="pattern">
+                <button data-k="pattern" data-v="square">Square</button><button data-k="pattern"
+                  data-v="rounded">Rounded</button><button data-k="pattern" data-v="dots">Dots</button><button
+                  data-k="pattern" data-v="connected">Connected</button><button data-k="pattern"
+                  data-v="diamond">Diamond</button><button data-k="pattern" data-v="classy">Classy</button><button
+                  data-k="pattern" data-v="tiny">Tiny squares</button><button data-k="pattern" data-v="vbars">Vertical
+                  bars</button><button data-k="pattern" data-v="hbars">
+                  Horizontal bars</button><button data-k="pattern" data-v="ring">Rings</button><button data-k="pattern"
+                  data-v="plus">Plus</button><button data-k="pattern" data-v="star">Stars</button>
+              </div>
+              <label class="fld">Pattern size: <b id="msv"></b>%<input type="range" min="50" max="100"
+                  data-k="modSize" /></label>
+              <p class="note">
+                Light shapes (tiny, rings, plus, stars) cover fewer pixels:
+                use error correction Q or H.
+              </p>
+            </details>
+            <details>
+              <summary>4 · Eyes</summary>
+              <p class="lbl">Eye frame</p>
+              <div class="opts">
+                <button data-k="frame" data-v="square">Square</button><button data-k="frame"
+                  data-v="rounded">Rounded</button><button data-k="frame" data-v="circle">Circle</button><button
+                  data-k="frame" data-v="leaf">Leaf</button><button data-k="frame"
+                  data-v="octagon">Octagon</button><button data-k="frame" data-v="soft">Soft</button><button
+                  data-k="frame" data-v="squircle">Squircle</button><button data-k="frame" data-v="leaf2">Leaf
+                  2</button><button data-k="frame" data-v="drop">Drop</button>
+              </div>
+              <p class="lbl">Eye center</p>
+              <div class="opts">
+                <button data-k="ball" data-v="square">Square</button><button data-k="ball"
+                  data-v="rounded">Rounded</button><button data-k="ball" data-v="circle">Circle</button><button
+                  data-k="ball" data-v="leaf">Leaf</button><button data-k="ball" data-v="leaf2">Leaf 2</button><button
+                  data-k="ball" data-v="squircle">Squircle</button><button data-k="ball"
+                  data-v="drop">Drop</button><button data-k="ball" data-v="diamond">Diamond</button>
+              </div>
+            </details>
+            <details>
+              <summary>5 · Logo</summary>
+              <div class="opts" id="logos"></div>
+              <label class="fld">Upload (PNG, JPG, SVG, WebP — max 1.5 MB)<input type="file" id="logoFile"
+                  accept="image/png,image/jpeg,image/svg+xml,image/webp" /></label>
+              <label class="fld">Size: <b id="lsv"></b>%<input type="range" min="10" max="30"
+                  data-k="logoSize" /></label>
+              <label class="fld">Position<select data-k="logoPos">
+                  <option value="center">Center</option>
+                  <option value="corner">Bottom-right badge</option>
+                </select></label>
+              <button class="btn ghost sm" id="noLogo">Remove logo</button>
+            </details>
+            <details open>
+              <summary>6 · Margin</summary>
+              <label class="fld">Quiet zone: <b id="mgv"></b> modules<input type="range" min="0" max="10"
+                  data-k="margin" /></label>
+              <p class="note">
+                4 modules is the scanning standard. Smaller margins save space
+                but may fail on some scanners.
+              </p>
+            </details>
+            <details>
+              <summary>7 · Error correction</summary>
+              <label class="fld"><select data-k="ec">
+                  <option value="L">L — 7% (smallest code)</option>
+                  <option value="M">M — 15% (recommended)</option>
+                  <option value="Q">Q — 25%</option>
+                  <option value="H">H — 30% (most robust)</option>
+                </select></label>
+              <p class="note">
+                With a logo, level H is applied automatically.
+              </p>
+            </details>
+          </aside>
+          <div class="stage">
+            <div class="card prev">
+              <div class="tools">
+                <label>Zoom
+                  <input type="range" min="50" max="200" step="10" data-k="zoom" />
+                  <b id="zv"></b>%</label>
+              </div>
+              <div class="canvas">
+                <div id="preview"></div>
+              </div>
+              <p id="err" class="err" hidden></p>
+              <p id="warn" class="warn" hidden></p>
+              <p class="note" id="info"></p>
+            </div>
+            <div class="card">
+              <h3>Download</h3>
+
+              <div class="row">
+                <label>
+                  PNG size (px)
+                  <input type="range" data-k="expPx" min="256" max="16384" step="1" value="2048" id="pngSize" />
+                  <span id="pngValue">2048 px</span>
+                </label>
+
+                <label>
+                  PDF print size
+                  <input type="range" data-k="expMm" min="40" max="150" step="1" value="60" id="pdfSize" />
+                  <span id="mmValue">60 mm</span>
+                </label>
+              </div>
+
+              <script>
+                const pngSize = document.getElementById("pngSize");
+                const pngValue = document.getElementById("pngValue");
+
+                const pdfSize = document.getElementById("pdfSize");
+                const mmValue = document.getElementById("mmValue");
+
+                pngSize.addEventListener("input", () => {
+                  pngValue.textContent = pngSize.value + " px";
+                });
+
+                pdfSize.addEventListener("input", () => {
+                  mmValue.textContent = pdfSize.value + " mm";
+                });
+              </script>
+
+              <div class="row">
+                <button class="btn" id="dlPng">PNG</button><button class="btn" id="dlSvg">SVG (vector)</button><button
+                  class="btn" id="dlPdf">PDF</button>
+              </div>
+              <p class="note">
+                PNG: 256 to 16384 px (the browser or phone may refuse very
+                large sizes). SVG has no size limit.
+              </p>
+              <p class="note">
+                Always test-scan the printed code before mass production.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="templates" hidden>
+      <div class="wrap">
+        <h2>QR Code Templates</h2>
+        <p>Pick a style, then add your content in the generator.</p>
+        <div class="grid4" id="tplGrid"></div>
+      </div>
+    </section>
+
+    <section class="page" id="about" hidden>
+      <div class="wrap narrow">
+        <h2>About Gouma QR Studio</h2>
+        <p>
+          Gouma QR Studio is a product of <b>Gouma Design</b>. We believe a QR
+          code is part of your brand, not a black-and-white afterthought.
+        </p>
+        <p>
+          Static codes encode your content directly: they are free and never
+          expire because of us. Everything runs in your browser — your data is
+          not uploaded anywhere.
+        </p>
+        <p>
+          Dynamic codes (editable links, analytics, dashboard) are on the
+          roadmap and need a backend; they are not offered in this version.
+        </p>
+      </div>
+    </section>
+
+    <section class="page" id="faq" hidden>
+      <div class="wrap narrow">
+        <h2>FAQ</h2>
+        <details>
+          <summary>Is it really free?</summary>
+          <p>
+            Yes. Static QR codes are free, with no sign-up and no watermark.
+          </p>
+        </details>
+        <details>
+          <summary>Do the QR codes expire?</summary>
+          <p>
+            Static codes contain your data directly, so the generator cannot
+            expire them. If you encode a URL, the website itself must stay
+            online.
+          </p>
+        </details>
+        <details>
+          <summary>
+            What is the difference between static and dynamic?
+          </summary>
+          <p>
+            Static: content is fixed inside the code. Dynamic: the code points
+            to a short link whose destination you can edit later, and scans
+            can be counted. Dynamic needs a server and is not available yet.
+          </p>
+        </details>
+        <details>
+          <summary>Will my design still scan?</summary>
+          <p>
+            Eye patterns and the quiet zone are always preserved, and we warn
+            about low contrast or inverted colors. Keep logos at 20–25% or
+            smaller and test before printing.
+          </p>
+        </details>
+        <details>
+          <summary>Which format should I print with?</summary>
+          <p>
+            SVG for professional printing (infinite scaling). PNG 4096 px or
+            PDF are fine for most uses.
+          </p>
+        </details>
+        <details>
+          <summary>What does "Multi-link" do?</summary>
+          <p>
+            It encodes your links as a plain text list. A hosted landing page
+            with buttons requires the future backend.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <section class="page" id="contact" hidden>
+      <div class="wrap narrow">
+        <h2>Contact</h2>
+        <form id="cf" class="card" novalidate>
+          <label class="fld">Name<input id="cn" /></label><label class="fld">Email<input id="ce"
+              type="email" /></label><label class="fld">Message<textarea id="cm" rows="5"></textarea>
+          </label>
+          <p class="err" id="cerr" hidden></p>
+          <button class="btn" type="submit">Send message</button>
+          <p class="note">
+            Opens your email app (no server in this version).
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>© <span id="yr"></span> Gouma Design · Gouma QR Studio</p>
+  </footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="js/qr-engine.js"></script>
+  <script src="js/payloads.js"></script>
+  <script src="js/logos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
